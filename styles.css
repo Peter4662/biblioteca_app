@@ -1,0 +1,302 @@
+/*
+====================================
+1. Configuración General y Reset
+====================================
+*/
+:root {
+    --color-principal: #007bff; 
+    --color-secundario: #6c757d; 
+    --color-fondo: #dee0e2; 
+    --color-tarjeta: #ffffff; 
+    --color-sombra: rgba(0, 0, 0, 0.1);
+    --color-borde: #dee2e6;
+    --color-exito: #28a745;
+    --color-error: #dc3545;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--color-fondo);
+    color: #343a40;
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+/*
+====================================
+2. Header (Imagen superior)
+====================================
+*/
+#header {
+    width: 100%;
+    height: 150px; 
+    background-color: var(--color-principal);
+    background-image: url('./image.jpg'); 
+    background-size: contain;
+    background-position: center;
+    border-bottom: 5px solid #a3a9af; 
+}
+
+/*
+====================================
+3. Contenedor Principal (Grid)
+====================================
+*/
+#container {
+    display: grid;
+    grid-template-columns: 1.2fr 4.6fr 1fr; 
+    gap: 10px;
+    padding: 20px;
+    max-width: 1920px; 
+    margin: 0 auto;
+}
+
+/*
+====================================
+4. Barra Lateral Izquierda (Historial)
+====================================
+*/
+#left-sidebar {
+    background-color: var(--color-tarjeta);
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px var(--color-sombra);
+
+    height: calc(100vh - 40px - 150px); 
+    max-height: 800px; 
+    overflow-y: auto;  
+    
+    position: sticky; 
+    top: 20px;
+}
+
+.record {
+    padding: 10px;
+    margin-bottom: 10px;
+    border-left: 5px solid var(--color-principal);
+    background-color: #e9ecef; 
+    border-radius: 4px;
+    font-size: 0.9em;
+    line-height: 1.4;
+    transition: background-color 0.2s;
+}
+
+.record:hover {
+    background-color: #dde1e5;
+}
+
+/*
+====================================
+5. Contenido Central (Formulario)
+====================================
+*/
+#content {
+    background-color: var(--color-tarjeta);
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px var(--color-sombra);
+}
+
+#title {
+    color: var(--color-principal);
+    margin-bottom: 20px;
+    text-align: center;
+    font-weight: 700;
+}
+
+#form-container label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 5px;
+    font-weight: 600;
+}
+
+#form-container input[type="number"],
+#form-container input[type="text"],
+#form-container input[type="date"],
+#form-container select {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid var(--color-borde);
+    border-radius: 4px;
+    font-size: 1em;
+    transition: border-color 0.3s;
+}
+
+#form-container input:focus,
+#form-container select:focus {
+    border-color: var(--color-principal);
+    outline: none;
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+
+#form-container button {
+    width: 100%;
+    background-color: var(--color-principal);
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1.1em;
+    font-weight: 600;
+    margin-top: 20px;
+    transition: background-color 0.3s, transform 0.1s;
+}
+
+#form-container button:hover {
+    background-color: #0056b3;
+    transform: translateY(-1px);
+}
+
+#mensaje {
+    margin-top: 15px;
+    padding: 10px;
+    text-align: center;
+    font-weight: 600;
+}
+
+/*
+====================================
+6. Barra Lateral Derecha (Botones de Acción)
+====================================
+*/
+#info-box {
+    background-color: var(--color-tarjeta);
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px var(--color-sombra);
+    height: fit-content;
+    position: sticky; 
+    top: 20px;
+}
+
+.generate-report {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 10px;
+    text-align: center;
+    text-decoration: none;
+    background-color: var(--color-secundario);
+    color: white;
+    border-radius: 4px;
+    font-weight: 600;
+    transition: background-color 0.3s;
+}
+
+.generate-report:nth-child(2) { 
+    background-color: var(--color-exito);
+}
+
+.generate-report:hover {
+    background-color: #495057;
+}
+
+.generate-report:nth-child(2):hover {
+    background-color: #1e7e34; 
+}
+
+
+/*
+====================================
+7. Adaptabilidad (Responsividad)
+====================================
+*/
+@media (max-width: 900px) {
+    #container {
+        grid-template-columns: 1fr; 
+        gap: 15px;
+    }
+
+    #left-sidebar,
+    #info-box {
+        position: static;
+    }
+
+    #left-sidebar { order: -2; } 
+    #content { order: -1; }
+    #info-box { order: 0; }
+}
+
+@media (max-width: 600px) {
+    #header {
+        height: 100px;
+    }
+}
+
+
+.botones-filtros {
+    margin-bottom: 10px;
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 10px;
+    justify-content: center;
+    align-items: center;
+}
+.botones-filtros a, .botones-filtros button {
+    white-space: nowrap;
+}
+
+/* Ajustar tabla */
+#users-table {
+    table-layout: fixed;
+    width: 100%;
+    word-wrap: break-word;
+    white-space: normal;
+}
+#users-table th, #users-table td {
+    padding: 4px;
+    text-align: left;
+}
+#users-table th {
+    width: 11%;
+}
+#users-table th:last-child {
+    width: 12%;
+}
+
+.editar,
+.eliminar {
+    width: 100%;
+    display: inline-block; 
+    padding: 6px 10px;
+    margin-right: 8px; 
+    border-radius: 4px;
+    font-size: 0.9em;
+    font-weight: 600;
+    text-decoration: none; 
+    transition: background-color 0.3s, opacity 0.3s;
+    text-align: center;
+}
+
+
+.editar {
+    background-color: var(--color-principal); 
+    color: white;
+    border: 1px solid var(--color-principal);
+}
+
+.editar:hover {
+    background-color: #0056b3; 
+    opacity: 0.9;
+}
+
+
+.eliminar {
+    background-color: var(--color-error); 
+    color: white;
+    border: 1px solid var(--color-error);
+}
+
+.eliminar:hover {
+    background-color: #b10c1c; 
+    opacity: 0.9;
+}
